@@ -91,6 +91,7 @@ footer{text-align:center;padding:22px 8px;font-style:italic;color:#89556b}
     <input id="photoFile" type="file" accept="image/*">
     <button id="savePhoto">Save photo on this device</button>
     <p class="hint">Edits and uploaded photos are saved in this browser only. To share your changes with Minuuuu, update the website files on GitHub. YouTube song links are saved in this browser too, so each person can paste their own link.</p>
+    <div style="margin-top:18px;text-align:center"><button id="downloadFinal">Download finished scrapbook for sharing 💗</button><p class="hint">After saving all your edits, tap this button. Upload the downloaded index.html to GitHub to publish your final version for Meenu.</p></div>
   </div>
 </section>
 <footer>made with a little love, just for Raj &amp; Minuuuu 💗</footer>
@@ -110,5 +111,20 @@ function videoId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return
 document.getElementById('loadSong').onclick=()=>{const url=document.getElementById('yturl').value.trim();const id=videoId(url);if(!id||! /^[A-Za-z0-9_-]{11}$/.test(id))return alert('Please paste a valid YouTube video, Shorts, or youtu.be link.');const frame=document.getElementById('playerFrame');document.getElementById('ytplayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';frame.style.display='block';document.getElementById('songtitle').textContent='Now playing from YouTube 🎶';document.getElementById('disc').classList.add('playing');try{localStorage.setItem('rm_youtube_url',url)}catch(e){}};
 try{const saved=localStorage.getItem('rm_youtube_url');if(saved)document.getElementById('yturl').value=saved}catch(e){}
 render();
+
+document.getElementById('downloadFinal').onclick=()=>{
+  // Read all saved page text/photos from this browser and bake them into a view-only copy.
+  const copy=document.documentElement.cloneNode(true);
+  const copyPages=[...copy.querySelectorAll('.page')];
+  copyPages.forEach((p,i)=>{try{const t=localStorage.getItem('rm_text_'+i);if(t!==null)p.querySelector('p').textContent=t;const photo=localStorage.getItem('rm_photo_'+i);if(photo){const im=p.querySelector('.photo');if(im){im.src=photo;im.style.display='block'}}}catch(e){}});
+  const song=(()=>{try{return localStorage.getItem('rm_youtube_url')||document.getElementById('yturl').value.trim()}catch(e){return document.getElementById('yturl').value.trim()}})();
+  const input=copy.querySelector('#yturl');if(input)input.setAttribute('value',song);
+  const editor=copy.querySelector('.editor');if(editor)editor.remove();
+  const oldScript=copy.querySelector('script');if(oldScript){oldScript.textContent=oldScript.textContent.replace(/try\{const v=localStorage\.getItem\('rm_text_'\+i\);if\(v!==null\)p\.querySelector\('p'\)\.textContent=v\}catch\(e\)\{\}/g,'');}
+  const blob=new Blob(['<!DOCTYPE html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  alert('Your finished scrapbook file has been downloaded. Upload this index.html to GitHub, replacing the old one. 💗');
+};
+
 </script>
 </body></html>
