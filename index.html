@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj & Minuuuu — Our September</title>
+<style>
+:root{--pink:#f7c9d8;--rose:#a84d70;--ink:#563b47;--cream:#fff8f1}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#ffe9ef,#f7d8df 55%,#f2cbd5);font-family:Georgia,serif;color:var(--ink);min-height:100vh}
+header{text-align:center;padding:28px 14px 12px} h1{font-size:clamp(2rem,7vw,3.5rem);margin:4px 0;color:#9b4567;text-shadow:1px 2px #fff}
+.sub{font-style:italic;font-size:1.05rem}.wrap{max-width:960px;margin:auto;padding:12px 16px 42px}
+.player{background:linear-gradient(145deg,#f8e6d5,#d8bba9);border:8px ridge #b58c79;border-radius:24px;padding:18px;max-width:520px;margin:16px auto 26px;box-shadow:0 14px 35px #7e4a5b44;text-align:center}
+.player-top{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;letter-spacing:2px;color:#704e42}
+.disc{width:150px;height:150px;border-radius:50%;margin:16px auto;background:repeating-radial-gradient(circle,#29252a 0 3px,#454047 4px 6px);border:7px solid #d4c2b2;box-shadow:0 5px 14px #553b3b88;display:grid;place-items:center;animation:spin 7s linear infinite;animation-play-state:paused}
+.disc.playing{animation-play-state:running}@keyframes spin{to{transform:rotate(360deg)}}
+.disc-label{width:56px;height:56px;border-radius:50%;background:#e7b5c4;border:3px solid #fff0f4;display:grid;place-items:center;font-size:11px;color:#733f54}
+.songtitle{font-weight:bold;margin:8px 0 12px}.linkrow{display:flex;gap:8px;margin:10px auto;max-width:440px}
+input{min-width:0;flex:1;padding:12px;border:1px solid #c99aaa;border-radius:10px;background:#fffafc;color:#553746;font-size:14px}
+button{border:0;border-radius:10px;background:#a84d70;color:white;padding:11px 15px;font-weight:bold;cursor:pointer}button.secondary{background:#765a63}button:active{transform:scale(.98)}
+.hint{font:12px Arial,sans-serif;line-height:1.45;color:#725763}
+.player-frame{width:100%;max-width:440px;margin:12px auto 0;aspect-ratio:16/9;background:#342a30;border-radius:12px;overflow:hidden;display:none}
+.player-frame iframe{width:100%;height:100%;border:0}
+.scrap{background:#fffaf4e8;border:1px solid #e8c5ce;border-radius:18px;padding:22px;box-shadow:0 8px 25px #8b52601c}
+.page{display:none;min-height:250px}.page.active{display:block}.page h2{text-align:center;color:#a84d70}.page p{font-size:1.16rem;line-height:1.8;text-align:center;white-space:pre-wrap}
+.photo{display:block;max-width:100%;max-height:340px;object-fit:contain;margin:14px auto;border-radius:12px;box-shadow:0 4px 16px #0002}
+.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0}.controls span{font-size:.9rem}
+.editor{margin-top:22px;border-top:1px dashed #d7a8b7;padding-top:18px}.editor h3{margin:0 0 10px;color:#99516a}.editor textarea{width:100%;min-height:90px;border:1px solid #d7a8b7;border-radius:10px;padding:12px;font:15px Georgia,serif;background:#fff}
+.editor input{width:100%;margin:7px 0}.editor button{margin:6px 5px 0 0}
+footer{text-align:center;padding:22px 8px;font-style:italic;color:#89556b}
+@media(max-width:520px){.linkrow{flex-direction:column}.linkrow button{width:100%}.scrap{padding:16px}}
+</style>
+
+<style>
+#loveGate{position:fixed;inset:0;z-index:9999;background:linear-gradient(145deg,#ffe8ef,#f4c9d8);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center}
+#loveGate .gate-card{width:min(100%,390px);background:#fffaf5;border:1px solid #e8b9c8;border-radius:22px;padding:28px 22px;box-shadow:0 14px 40px #78445633}
+#loveGate h2{color:#a84d70;margin:0 0 8px}#loveGate p{line-height:1.5}#loveGate input{width:100%;margin:12px 0}#gateError{color:#a22b50;min-height:18px;font:13px Arial,sans-serif}
+</style>
+
+</head>
+<body>
+
+<div id="loveGate">
+ <div class="gate-card">
+  <div style="font-size:32px">💗🎀💌</div>
+  <h2>A little secret for us</h2>
+  <p>Enter our special password to open the scrapbook.</p>
+  <input id="gatePassword" type="password" placeholder="Our secret password" autocomplete="off">
+  <button id="gateUnlock">Unlock our scrapbook 💗</button>
+  <div id="gateError" aria-live="polite"></div>
+ </div>
+</div>
+<script>
+(function(){
+ const secret='Seenu💗Minuuu';
+ const gate=document.getElementById('loveGate');
+ function unlock(){
+  if(document.getElementById('gatePassword').value===secret){gate.style.display='none';sessionStorage.setItem('rm_gate_open','yes');}
+  else document.getElementById('gateError').textContent='That password is not quite right. Try again 💕';
+ }
+ document.getElementById('gateUnlock').addEventListener('click',unlock);
+ document.getElementById('gatePassword').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+ if(sessionStorage.getItem('rm_gate_open')==='yes')gate.style.display='none';
+})();
+</script>
+
+<header><div class="sub">a little time capsule of us</div><h1>Raj &amp; Minuuuu 💗</h1><div class="sub">Our September story · Justmineee 🎀</div></header>
+<main class="wrap">
+<section class="player">
+  <div class="player-top"><span>♡ STEREO CD PLAYER ♡</span><span>1999 • LOVE MIX</span></div>
+  <div class="disc" id="disc"><div class="disc-label">R ♡ M</div></div>
+  <div class="songtitle" id="songtitle">Choose our song 🎶</div>
+  <div class="linkrow">
+    <input id="yturl" type="url" placeholder="Paste any YouTube song link here">
+    <button id="loadSong">Add song</button>
+  </div>
+  <div class="hint">Paste a YouTube video, Shorts, or youtu.be link. Playback uses YouTube's official embedded player; some videos may block embedding.</div>
+  <div class="player-frame" id="playerFrame"><iframe id="ytplayer" title="YouTube song player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</section>
+<section class="scrap">
+  <div class="page active" data-page="0"><h2>How it began ✨</h2><p>We Met In the Month of your favorite festival, When we were not even finding each other and we had zero idea about each other, but the stunning eye contact we had 👀💗🫠 and your story began from than 🫶🏾🎀</p></div>
+  <div class="page" data-page="1"><h2>The boy & the girl 💌</h2><p>Boy: Raj\n\nGirl: Minuuuu 💋💗🎀\n(Justmineee 💗🎀💋)</p></div>
+  <div class="page" data-page="2"><h2>Little moments 📸</h2><p>Every little moment became a memory worth keeping.</p><img class="photo" id="photo2" alt="Our memory photo" style="display:none"></div>
+  <div class="page" data-page="3"><h2>Our song 🎧</h2><p>One song, a thousand feelings. Add the song that reminds us of us in the CD player above. 💗</p></div>
+  <div class="page" data-page="4"><h2>To be continued… 🎀</h2><p>This is only the beginning of our story. More pages, more memories, more us. 🫶🏾</p></div>
+  <div class="controls"><button class="secondary" id="prev">← Back</button><span id="pagecount">1 / 5</span><button id="next">Next →</button></div>
+  <div class="editor">
+    <h3>Edit this page ✍️</h3>
+    <textarea id="pageText" aria-label="Page text"></textarea>
+    <div><button id="saveText">Save text on this device</button></div>
+    <h3 style="margin-top:18px">Add a photo to this page 📷</h3>
+    <input id="photoFile" type="file" accept="image/*">
+    <button id="savePhoto">Save photo on this device</button>
+    <p class="hint">Edits and uploaded photos are saved in this browser only. To share your changes with Minuuuu, update the website files on GitHub. YouTube song links are saved in this browser too, so each person can paste their own link.</p>
+  </div>
+</section>
+<footer>made with a little love, just for Raj &amp; Minuuuu 💗</footer>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];let current=0;
+const defaults=pages.map(p=>p.querySelector('p').textContent);
+function render(){pages.forEach((p,i)=>p.classList.toggle('active',i===current));document.getElementById('pagecount').textContent=`${current+1} / ${pages.length}`;document.getElementById('pageText').value=pages[current].querySelector('p').textContent;}
+document.getElementById('prev').onclick=()=>{current=(current+pages.length-1)%pages.length;render()};
+document.getElementById('next').onclick=()=>{current=(current+1)%pages.length;render()};
+document.getElementById('saveText').onclick=()=>{pages[current].querySelector('p').textContent=document.getElementById('pageText').value;try{localStorage.setItem('rm_text_'+current,document.getElementById('pageText').value);alert('Saved on this device 💗')}catch(e){alert('Could not save in this browser.')}};
+pages.forEach((p,i)=>{try{const v=localStorage.getItem('rm_text_'+i);if(v!==null)p.querySelector('p').textContent=v}catch(e){}});
+document.getElementById('savePhoto').onclick=()=>{const f=document.getElementById('photoFile').files[0];if(!f)return alert('Choose a photo first.');if(f.size>1200000)return alert('Please choose a photo under 1.2 MB for browser storage.');const r=new FileReader();r.onload=()=>{try{localStorage.setItem('rm_photo_'+current,r.result);showPhoto(current,r.result);alert('Photo saved on this device 📸')}catch(e){alert('Photo is too large for browser storage. Try a smaller image.')}};r.readAsDataURL(f)};
+function showPhoto(i,src){const im=pages[i].querySelector('.photo');if(im){im.src=src;im.style.display='block'}}
+pages.forEach((p,i)=>{try{const v=localStorage.getItem('rm_photo_'+i);if(v)showPhoto(i,v)}catch(e){}});
+function videoId(url){try{const u=new URL(url);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(u.hostname.endsWith('youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2];if(u.pathname.startsWith('/embed/'))return u.pathname.split('/')[2];}}catch(e){}return null}
+document.getElementById('loadSong').onclick=()=>{const url=document.getElementById('yturl').value.trim();const id=videoId(url);if(!id||! /^[A-Za-z0-9_-]{11}$/.test(id))return alert('Please paste a valid YouTube video, Shorts, or youtu.be link.');const frame=document.getElementById('playerFrame');document.getElementById('ytplayer').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';frame.style.display='block';document.getElementById('songtitle').textContent='Now playing from YouTube 🎶';document.getElementById('disc').classList.add('playing');try{localStorage.setItem('rm_youtube_url',url)}catch(e){}};
+try{const saved=localStorage.getItem('rm_youtube_url');if(saved)document.getElementById('yturl').value=saved}catch(e){}
+render();
+</script>
+</body></html>
